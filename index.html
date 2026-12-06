@@ -49,7 +49,7 @@ pre{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding
 <body>
 <header><div class="nav">
 <div class="logo">TN <span>CareerConnect</span></div>
-<button data-p="home" class="on">Home</button><button data-p="reg">Student Registration</button><button data-p="contact">Contact Us</button><button data-p="admin">Admin</button>
+<button data-p="home" class="on">Home</button><button data-p="reg">Student Registration</button><button data-p="admin">Admin</button>
 </div></header>
 <main>
 
@@ -57,13 +57,23 @@ pre{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding
 <div class="hero"><h1>Find Your Future Career – Connect with Opportunities Across Tamil Nadu</h1>
 <p>Register once, choose your preferred role and company, and let recruiters find you.</p>
 <button class="btn sec" data-go="reg">Register now</button></div>
-<div class="stats">
-<div class="stat"><b id="s1">0</b><span>Registered students</span></div>
-<div class="stat"><b id="s2">0</b><span>Colleges represented</span></div>
-<div class="stat"><b id="s3">14</b><span>Job roles</span></div>
-<div class="stat"><b id="s4">9</b><span>Participating companies</span></div>
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><span class="tag">Step 1</span><h3 style="margin-top:8px">Register</h3><p class="note" style="font-size:14px">Create your student profile with your college, degree and department in a few minutes.</p></div>
+<div class="card"><span class="tag">Step 2</span><h3 style="margin-top:8px">Choose your role</h3><p class="note" style="font-size:14px">Pick the job role and company you are aiming for.</p></div>
+<div class="card"><span class="tag">Step 3</span><h3 style="margin-top:8px">Get shortlisted</h3><p class="note" style="font-size:14px">Recruiters review your profile and move you from Applied to Interview and Selected.</p></div>
 </div>
-<div class="card"><b>Participating companies:</b> Infosys, Wipro, TCS, CTS, BHEL, Coal India, BEL, Pro Projects, Royal Land and Developers</div>
+<h2>Career tracks</h2>
+<div class="grid">
+<div class="card"><b>IT Sector</b><p class="note" style="font-size:14px">Software Developer, Web Developer, Software Analyst, Software Tester and Software Architect roles for MCA, MSc, BCA, BSc and B.E. graduates.</p></div>
+<div class="card"><b>Civil &amp; Engineering</b><p class="note" style="font-size:14px">Site Engineer, Structural Engineer, Planning Engineer, CAD Technician, Electrical Project Manager and more for Civil, EEE and B.E. graduates.</p></div>
+</div>
+<h2>Why use CareerConnect</h2>
+<div class="grid">
+<div class="card"><b>One profile</b><p class="note" style="font-size:14px">Fill in your details once and use them for every application.</p></div>
+<div class="card"><b>Track your status</b><p class="note" style="font-size:14px">See exactly where your application stands at each stage.</p></div>
+<div class="card"><b>Your data, your copy</b><p class="note" style="font-size:14px">Preview and download your registration details as a CSV file.</p></div>
+</div>
 </section>
 
 <section id="reg" class="hide">
@@ -101,21 +111,6 @@ pre{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding
 </form>
 </section>
 
-<section id="contact" class="hide">
-<h2>Contact Us</h2>
-<form id="cf" class="card" novalidate>
-<div class="grid">
-<div data-f="cn"><label>Name *</label><input id="cn"><div class="err"></div></div>
-<div data-f="ce"><label>Email *</label><input id="ce" type="email"><div class="err"></div></div>
-<div data-f="cm"><label>Mobile (10 digits) *</label><input id="cm" inputmode="numeric" maxlength="10"><div class="err"></div></div>
-<div data-f="cs"><label>Subject *</label><select id="cs"><option value="">Select</option><option>Job enquiry</option><option>Registration help</option><option>Add my college</option><option>Company partnership</option><option>Other</option></select><div class="err"></div></div>
-</div>
-<div data-f="cg" style="margin-top:12px"><label>Message *</label><textarea id="cg" rows="4"></textarea><div class="err"></div></div>
-<div id="cmsg"></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="cb" type="submit">Send message</button></div>
-</form>
-</section>
-
 <section id="admin" class="hide">
 <div id="login" class="card" style="max-width:380px;margin:20px auto">
 <h2 style="margin-top:0">Admin login</h2>
@@ -142,10 +137,6 @@ pre{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding
 </div>
 <div id="dm"></div>
 </div>
-<h2>Contact messages <span class="tag" id="mcnt"></span></h2>
-<div class="row" style="margin-bottom:10px"><button class="btn sec" id="mpv">Preview CSV</button><button class="btn" id="mdl">Download messages CSV</button></div>
-<div id="mdm"></div><pre id="mpre" class="hide"></pre>
-<div class="tw"><table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Mobile</th><th>Subject</th><th>Message</th></tr></thead><tbody id="mtb"></tbody></table></div>
 <h2>Submitted registrations <span class="tag" id="cnt"></span></h2>
 <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 <div id="pvw" class="hide"><h2>CSV preview</h2><pre id="pre"></pre></div>
@@ -169,9 +160,8 @@ const opt=(a,first)=>(first?`<option value="">${first}</option>`:"")+a.map(x=>`<
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let admin=false;
 
-function show(p){["home","reg","contact","admin"].forEach(x=>$(x).classList.toggle("hide",x!==p));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));if(p==="home")stats();if(p==="admin")render()}
+function show(p){["home","reg","admin"].forEach(x=>$(x).classList.toggle("hide",x!==p));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));if(p==="admin")render()}
 document.querySelectorAll("[data-p],[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.p||b.dataset.go));
-function stats(){const d=store.get();$("s1").textContent=d.length;$("s2").textContent=new Set(d.map(x=>x.college)).size}
 
 $("district").innerHTML=opt(DIST,"Select district");
 $("company").innerHTML=opt(COMP,"Select company");
@@ -235,7 +225,7 @@ function render(){
 $("login").classList.toggle("hide",admin);$("dash").classList.toggle("hide",!admin);if(!admin)return;
 const all=store.get(),r=rows();
 $("ds").innerHTML=[["Total registrations",all.length],["Colleges",new Set(all.map(x=>x.college)).size],["Districts",new Set(all.map(x=>x.district)).size],["Showing",r.length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
-$("cnt").textContent=r.length;renderMsgs();
+$("cnt").textContent=r.length;
 $("th").innerHTML="<tr><th>#</th>"+["Name","Email","Mobile","District","College","Roll","Dept","Sec","Degree","Role","Company","Status",""].map(h=>`<th>${h}</th>`).join("")+"</tr>";
 $("tb").innerHTML=r.length?r.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.mobile)}</td><td>${esc(s.district)}</td><td>${esc(s.college)}</td><td>${esc(s.roll)}</td><td>${esc(s.dept)}</td><td>${esc(s.section)}</td><td>${esc(s.degree)}</td><td>${esc(s.role)}</td><td>${esc(s.company)}</td><td><select data-id="${esc(s.id)}" class="st">${STAT.map(x=>`<option${x===s.status?" selected":""}>${x}</option>`).join("")}</select></td><td><button class="btn dan" data-del="${esc(s.id)}" style="padding:4px 10px">Delete</button></td></tr>`).join(""):'<tr><td colspan="14" class="note">No submissions yet. Students can register on the Registration page.</td></tr>';
 if(!$("pvw").classList.contains("hide"))$("pre").textContent=csv(r)}
@@ -266,28 +256,6 @@ $("rcpt").scrollIntoView({behavior:"smooth"})}
 // Note: the claude.ai preview blocks requests to Google, so this only works when this file is hosted on your own site.
 const SHEET_URL="https://script.google.com/macros/s/AKfycby7OGLqP-n6HE7PKtFJDoCaekGZwzd5h_mPS6mKcA7SvtaGnrbiwsRwdWQQV8sZmQxA/exec";
 function sendSheet(r){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(r)}).catch(()=>{})}catch(e){}}
-// Contact messages (stored in this browser; columns match a Google Sheet header row)
-const MC=["date","name","email","mobile","subject","message"],mem2={d:[]};
-const mget=()=>{try{const v=localStorage.getItem("tn_msgs");return v?JSON.parse(v):mem2.d}catch(e){return mem2.d}};
-const mset=v=>{mem2.d=v;try{localStorage.setItem("tn_msgs",JSON.stringify(v))}catch(e){}};
-function mcsv(){const q=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return [MC.join(",")].concat(mget().map(m=>MC.map(k=>q(m[k])).join(","))).join("\r\n")}
-function renderMsgs(){const m=mget();$("mcnt").textContent=m.length;$("mtb").innerHTML=m.length?m.map(x=>"<tr>"+MC.map(k=>`<td>${esc(x[k])}</td>`).join("")+"</tr>").join(""):'<tr><td colspan="6" class="note">No messages yet.</td></tr>';if(!$("mpre").classList.contains("hide"))$("mpre").textContent=mcsv()}
-$("mpv").onclick=()=>{const h=$("mpre").classList.toggle("hide");if(!h)$("mpre").textContent=mcsv();$("mpv").textContent=h?"Preview CSV":"Hide preview"};
-$("mdl").onclick=async()=>{const dm=$("mdm");if(!mget().length){dm.innerHTML='<div class="msg no">No messages to download yet.</div>';return}
-try{const d=await claude.use("downloads");if(!d){dm.innerHTML='<div class="msg no">Downloads are unavailable here. Use Preview CSV and copy the text.</div>';return}
-await d.save({filename:"contact-messages-"+new Date().toISOString().slice(0,10)+".csv",data:"\ufeff"+mcsv()});dm.innerHTML='<div class="msg ok">CSV saved.</div>'}catch(e){dm.innerHTML='<div class="msg no">Download was cancelled or failed.</div>'}};
-$("cf").addEventListener("submit",ev=>{ev.preventDefault();$("cmsg").innerHTML="";
-const v={cn:$("cn").value.trim(),ce:$("ce").value.trim(),cm:$("cm").value,cs:$("cs").value,cg:$("cg").value.trim()},e={};
-if(!/^[A-Za-z][A-Za-z .'-]{1,59}$/.test(v.cn))e.cn="Enter a valid name.";
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.ce))e.ce="Enter a valid email address.";
-if(!/^[6-9]\d{9}$/.test(v.cm))e.cm="Enter a 10-digit Indian mobile number.";
-if(!v.cs)e.cs="Select a subject.";
-if(v.cg.length<10)e.cg="Message must be at least 10 characters.";
-["cn","ce","cm","cs","cg"].forEach(k=>setErr(k,e[k]));
-if(Object.keys(e).length){$("cmsg").innerHTML='<div class="msg no">Please fix the highlighted fields.</div>';return}
-$("cb").disabled=true;
-setTimeout(()=>{const m=mget();m.push({date:new Date().toISOString().slice(0,16).replace("T"," "),name:v.cn,email:v.ce,mobile:v.cm,subject:v.cs,message:v.cg});mset(m);$("cf").reset();$("cb").disabled=false;$("cmsg").innerHTML='<div class="msg ok">Thank you! Your message has been sent. We will get back to you soon.</div>'},300)});
-stats();
 </script>
 </body>
 </html>
