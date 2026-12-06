@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TN CareerConnect – Job Portal</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6fb;--card:#fff;--text:#0f1b3d;--mut:#5b6785;--pri:#1d5fd1;--navy:#0b1f4d;--bd:#d6deec;--err:#c62828;--ok:#1b7f3b;--hi:#e8f0fe}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1426;--card:#142040;--text:#e8edf8;--mut:#9aa7c7;--pri:#5b9bff;--navy:#08142e;--bd:#2a3a63;--err:#ff8a80;--ok:#6fd58c;--hi:#1b2c55}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1426;--card:#142040;--text:#e8edf8;--mut:#9aa7c7;--pri:#5b9bff;--navy:#08142e;--bd:#2a3a63;--err:#ff8a80;--ok:#6fd58c;--hi:#1b2c55}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;margin-right:auto}.logo span{color:#7db3ff}
+.nav button{background:none;border:0;color:#cfdcff;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.nav button:hover,.nav button.on{background:rgba(255,255,255,.14);color:#fff}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--pri));color:#fff;border-radius:16px;padding:40px 28px;animation:f .5s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero h1{margin:0 0 10px;font-size:clamp(24px,4vw,36px);line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat,.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:26px;color:var(--pri)}.stat span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+.bad input,.bad select,.bad textarea{border-color:var(--err)}
+.err{color:var(--err);font-size:12px;min-height:16px;margin-top:2px}
+h2{margin:22px 0 10px;font-size:18px}h3{margin:18px 0 8px;color:var(--pri);font-size:15px}
+.btn{background:var(--pri);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--hi);color:var(--pri)}.btn.dan{background:var(--err);color:#fff}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{padding:10px 14px;border-radius:8px;margin:12px 0;background:var(--hi)}.msg.ok{color:var(--ok)}.msg.no{color:var(--err)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd)}th{background:var(--hi);position:sticky;top:0}
+pre{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;overflow:auto;max-height:320px;font-size:12px}
+.note{font-size:12px;color:var(--mut)}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .card{max-width:420px;width:100%}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--hi);color:var(--pri);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="logo">TN <span>CareerConnect</span></div>
+<button data-p="home" class="on">Home</button><button data-p="reg">Student Registration</button><button data-p="contact">Contact Us</button><button data-p="admin">Admin</button>
+</div></header>
+<main>
+
+<section id="home">
+<div class="hero"><h1>Find Your Future Career – Connect with Opportunities Across Tamil Nadu</h1>
+<p>Register once, choose your preferred role and company, and let recruiters find you.</p>
+<button class="btn sec" data-go="reg">Register now</button></div>
+<div class="stats">
+<div class="stat"><b id="s1">0</b><span>Registered students</span></div>
+<div class="stat"><b id="s2">0</b><span>Colleges represented</span></div>
+<div class="stat"><b id="s3">14</b><span>Job roles</span></div>
+<div class="stat"><b id="s4">9</b><span>Participating companies</span></div>
+</div>
+<div class="card"><b>Participating companies:</b> Infosys, Wipro, TCS, CTS, BHEL, Coal India, BEL, Pro Projects, Royal Land and Developers</div>
+</section>
+
+<section id="reg" class="hide">
+<h2>Student Registration</h2>
+<form id="f" class="card" novalidate>
+<h3>Personal information</h3>
+<div class="grid">
+<div data-f="name"><label>Full name *</label><input id="name" autocomplete="name"><div class="err"></div></div>
+<div data-f="gender"><label>Gender *</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select><div class="err"></div></div>
+<div data-f="age"><label>Age *</label><input id="age" type="number"><div class="err"></div></div>
+<div data-f="dob"><label>Date of birth *</label><input id="dob" type="date"><div class="err"></div></div>
+<div data-f="email"><label>Email *</label><input id="email" type="email"><div class="err"></div></div>
+<div data-f="mobile"><label>Mobile (10 digits) *</label><input id="mobile" inputmode="numeric" maxlength="10"><div class="err"></div></div>
+<div data-f="district"><label>District *</label><select id="district"></select><div class="err"></div></div>
+<div data-f="photo"><label>Profile image (JPG/PNG, max 1 MB)</label><input id="photo" type="file" accept=".jpg,.jpeg,.png"><div class="err"></div></div>
+</div>
+<div data-f="address" style="margin-top:12px"><label>Address *</label><textarea id="address" rows="2"></textarea><div class="err"></div></div>
+<h3>Educational information</h3>
+<div class="grid">
+<div data-f="college"><label>College name *</label><input id="college" list="cl" placeholder="e.g. M.I.E.T, Jamal Mohamed"><datalist id="cl"></datalist><div class="err"></div></div>
+<div data-f="roll"><label>College roll number *</label><input id="roll"><div class="err"></div></div>
+<div data-f="dept"><label>Department *</label><input id="dept" placeholder="e.g. Computer Science"><div class="err"></div></div>
+<div data-f="section"><label>Section *</label><input id="section" maxlength="3"><div class="err"></div></div>
+<div data-f="degree"><label>Degree / qualification *</label><select id="degree"><option value="">Select</option><option>MCA</option><option>MSc</option><option>BCA</option><option>BSc</option><option>B.E.</option><option>EEE</option><option>Civil Engineering</option></select><div class="err"></div></div>
+</div>
+<p class="note">Your college not listed? Type its full name – it is saved as a request for the admin to verify and add.</p>
+<h3>Job preference</h3>
+<div class="grid">
+<div data-f="role"><label>Preferred job role *</label><input id="role" list="rl" placeholder="Search roles"><datalist id="rl"></datalist><div class="err"></div></div>
+<div data-f="company"><label>Preferred company *</label><select id="company"></select><div class="err"></div></div>
+</div>
+<div id="fm"></div>
+<div id="rcpt" class="hide"><h3>Your registration – preview</h3><div class="tw"><table id="rt"></table></div><div class="row" style="margin-top:10px"><button type="button" class="btn sec" id="rp">Preview CSV</button><button type="button" class="btn" id="rd">Download my details (CSV)</button></div><pre id="rpre" class="hide"></pre><div id="rm"></div></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="sub" type="submit">Submit registration</button></div>
+</form>
+</section>
+
+<section id="contact" class="hide">
+<h2>Contact Us</h2>
+<form id="cf" class="card" novalidate>
+<div class="grid">
+<div data-f="cn"><label>Name *</label><input id="cn"><div class="err"></div></div>
+<div data-f="ce"><label>Email *</label><input id="ce" type="email"><div class="err"></div></div>
+<div data-f="cm"><label>Mobile (10 digits) *</label><input id="cm" inputmode="numeric" maxlength="10"><div class="err"></div></div>
+<div data-f="cs"><label>Subject *</label><select id="cs"><option value="">Select</option><option>Job enquiry</option><option>Registration help</option><option>Add my college</option><option>Company partnership</option><option>Other</option></select><div class="err"></div></div>
+</div>
+<div data-f="cg" style="margin-top:12px"><label>Message *</label><textarea id="cg" rows="4"></textarea><div class="err"></div></div>
+<div id="cmsg"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="cb" type="submit">Send message</button></div>
+</form>
+</section>
+
+<section id="admin" class="hide">
+<div id="login" class="card" style="max-width:380px;margin:20px auto">
+<h2 style="margin-top:0">Admin login</h2>
+<label>Username</label><input id="au" autocomplete="username">
+<label style="margin-top:10px">Password</label><input id="ap" type="password" autocomplete="current-password">
+<div class="err" id="le"></div>
+<button class="btn" id="lb" style="margin-top:8px">Login</button>
+</div>
+<div id="dash" class="hide">
+<div class="row"><h2 style="margin:0 auto 0 0">Admin dashboard</h2><button class="btn sec" id="lo">Logout</button></div>
+<div class="stats" id="ds"></div>
+<div class="card">
+<div class="grid">
+<div><label>Search</label><input id="q" placeholder="Name, email, college, roll…"></div>
+<div><label>Degree</label><select id="fd"></select></div>
+<div><label>District</label><select id="fdi"></select></div>
+<div><label>Company</label><select id="fc"></select></div>
+</div>
+<div class="row" style="margin-top:12px">
+<button class="btn" id="dl">Download CSV</button>
+<button class="btn sec" id="pv">Preview CSV</button>
+<button class="btn sec" id="sd">Load sample data</button>
+<button class="btn dan" id="clr">Clear all</button>
+</div>
+<div id="dm"></div>
+</div>
+<h2>Contact messages <span class="tag" id="mcnt"></span></h2>
+<div class="row" style="margin-bottom:10px"><button class="btn sec" id="mpv">Preview CSV</button><button class="btn" id="mdl">Download messages CSV</button></div>
+<div id="mdm"></div><pre id="mpre" class="hide"></pre>
+<div class="tw"><table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Mobile</th><th>Subject</th><th>Message</th></tr></thead><tbody id="mtb"></tbody></table></div>
+<h2>Submitted registrations <span class="tag" id="cnt"></span></h2>
+<div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<div id="pvw" class="hide"><h2>CSV preview</h2><pre id="pre"></pre></div>
+</div>
+</section>
+</main>
+<div id="modal" class="modal hide"><div class="card"><p id="mt"></p><div class="row"><button class="btn" id="my">Confirm</button><button class="btn sec" id="mn">Cancel</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DIST=["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kancheepuram","Kanyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Villupuram","Virudhunagar"];
+// Colleges for Tiruchirappalli (Trichy) and Pudukkottai only, compiled from public listings (Wikipedia, district sites, Careers360). Admin should verify and extend; not exhaustive.
+const T="Tiruchirappalli",P="Pudukkottai";
+const COL=[["M.I.E.T. Engineering College",T],["Jamal Mohamed College (Autonomous)",T],["National Institute of Technology Tiruchirappalli (NIT Trichy)",T],["IIIT Tiruchirappalli",T],["M.I.E.T. Arts and Science College",T],["Bishop Heber College",T],["National College",T],["St. Joseph's College",T],["Holy Cross College",T],["Government Arts College, Tiruchirappalli",T],["Seethalakshmi Ramaswami College",T],["Cauvery College for Women",T],["Srimad Andavan Arts and Science College",T],["Periyar E.V.R. College",T],["Thanthai Periyar Government Arts and Science College",T],["Arignar Anna Government Arts College, Musiri",T],["Nehru Memorial College, Puthanampatti",T],["Urumu Dhanalakshmi College",T],["Shrimati Indira Gandhi College",T],["CARE College of Arts and Science",T],["CARE College of Engineering",T],["Aiman College of Arts and Science for Women",T],["Pavendar Bharathidasan College of Arts and Science",T],["SRM Trichy Arts and Science College",T],["Kurinji College of Arts and Science",T],["Aadhavan College of Arts and Science, Alathur",T],["Saranathan College of Engineering",T],["Seshasayee Institute of Technology",T],["Trichy Engineering College",T],["SRM TRP Engineering College",T],["Surya College of Engineering",T],["Shri Angalamman College of Engineering and Technology",T],["Dhanalakshmi Srinivasan Engineering College",T],["Dhanalakshmi Srinivasan University",T],["J.J. College of Engineering and Technology",T],["Jayaram College of Engineering and Technology",T],["Kurinji College of Engineering and Technology",T],["Vetri Vinayaha College of Engineering and Technology",T],["Musiri Institute of Technology",T],["Oxford College of Engineering",T],["Sri Vignesh College of Engineering and Technology",T],["Agricultural Engineering College and Research Institute, Kumulur",T],["Anbil Dharmalingam Agricultural College and Research Institute",T],["Kings Engineering College, Punalkulam",P],["Mookambigai College of Engineering, Keeranur",P],["Chendhuran College of Engineering and Technology",P],["Mother Terasa College of Engineering and Technology",P],["Mahath Amma Group of Colleges",P],["J.J. College of Arts and Science (Autonomous)",P],["H.H. The Rajah's College",P],["Government Arts College for Women, Pudukkottai",P],["Government Arts and Science College, Aranthangi",P],["Government Polytechnic College, Aranthangi",P],["Mahatma Arts and Science College",P],["Arputha Arts and Science College",P],["Naina Mohamed Arts and Science College",P],["S.M.R. Arts and Science College",P],["Ganesar College of Arts and Science",P],["Annai Khadeeja Arts and Science College for Women",P],["Jesu Arts and Science College",P],["Sri Bharathi Arts and Science College for Women",P],["Sudharsan College of Arts and Science",P],["Enathi Rajappa Arts and Science College",P],["Mother Terasa College of Arts and Science",P],["Agricultural College and Research Institute, Kudumiyanmalai",P],["Government College of Education, Pudukkottai",P],["Karpaga Vinayaga Institute of Management",P]];
+const ROLES=["Software Developer","Web Developer","Software Analyst","Software Tester","Software Architect","Site Engineer","Junior Engineer","Site Supervisor","CAD Technician","Structural Engineer","Planning Engineer","Senior Civil Engineer","Electrical Project Manager","Transportation Planner"];
+const COMP=["Infosys","Wipro","TCS","CTS","BHEL","Coal India","BEL","Pro Projects","Royal Land and Developers"];
+const COLS=["id","registered_at","name","gender","age","dob","email","mobile","district","address","college","roll","dept","section","degree","role","company","status","photo_file"];
+const mem={d:[]};
+const store={get(){try{const v=localStorage.getItem("tn_students");return v?JSON.parse(v):mem.d}catch(e){return mem.d}},set(v){mem.d=v;try{localStorage.setItem("tn_students",JSON.stringify(v))}catch(e){}}};
+const opt=(a,first)=>(first?`<option value="">${first}</option>`:"")+a.map(x=>`<option>${x}</option>`).join("");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let admin=false;
+
+function show(p){["home","reg","contact","admin"].forEach(x=>$(x).classList.toggle("hide",x!==p));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));if(p==="home")stats();if(p==="admin")render()}
+document.querySelectorAll("[data-p],[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.p||b.dataset.go));
+function stats(){const d=store.get();$("s1").textContent=d.length;$("s2").textContent=new Set(d.map(x=>x.college)).size}
+
+$("district").innerHTML=opt(DIST,"Select district");
+$("company").innerHTML=opt(COMP,"Select company");
+$("rl").innerHTML=ROLES.map(x=>`<option value="${x}">`).join("");
+$("cl").innerHTML=COL.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+
+function setErr(k,m){const w=document.querySelector(`[data-f="${k}"]`);w.classList.toggle("bad",!!m);w.querySelector(".err").textContent=m||""}
+function validate(v,file){
+const e={},nm=v.name.trim();
+if(!nm)e.name="Name is required.";else if(!/^[A-Za-z][A-Za-z .'-]{1,59}$/.test(nm))e.name="Use letters, spaces, . ' - only.";
+if(!v.gender)e.gender="Select a gender.";
+const a=Number(v.age);if(!v.age||!Number.isInteger(a)||a<16||a>60)e.age="Enter a valid age (16–60).";
+if(!v.dob)e.dob="Date of birth is required.";else{const t=new Date(v.dob),n=new Date();if(isNaN(t)||t>n)e.dob="Enter a valid past date.";else if(Math.abs((n-t)/31557600000-a)>1.5)e.dob="Date of birth does not match age."}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email))e.email="Enter a valid email address.";
+if(!/^[6-9]\d{9}$/.test(v.mobile))e.mobile="Enter a 10-digit Indian mobile number (starts 6–9).";
+if(!v.district)e.district="Select a district.";
+if(v.address.trim().length<5)e.address="Address is required.";
+if(!v.college.trim())e.college="College name is required.";
+if(!v.roll.trim())e.roll="Roll number is required.";
+if(!v.dept.trim())e.dept="Department is required.";
+if(!v.section.trim())e.section="Section is required.";
+if(!v.degree)e.degree="Select a degree.";
+if(!ROLES.includes(v.role))e.role="Choose a role from the list.";
+if(!v.company)e.company="Select a company.";
+if(file){if(!/\.(jpe?g|png)$/i.test(file.name)||!/^image\/(jpeg|png)$/.test(file.type))e.photo="Only JPG, JPEG or PNG.";else if(file.size>1048576)e.photo="Image must be under 1 MB."}
+const d=store.get();
+if(!e.email&&d.some(s=>s.email.toLowerCase()===v.email.toLowerCase()))e.email="This email is already registered.";
+if(!e.mobile&&d.some(s=>s.mobile===v.mobile))e.mobile="This mobile number is already registered.";
+if(!e.roll&&d.some(s=>s.roll.toLowerCase()===v.roll.trim().toLowerCase()&&s.college.toLowerCase()===v.college.trim().toLowerCase()))e.roll="This roll number is already registered for this college.";
+return e}
+
+function ask(t){return new Promise(r=>{$("mt").textContent=t;$("modal").classList.remove("hide");$("my").onclick=()=>{$("modal").classList.add("hide");r(true)};$("mn").onclick=()=>{$("modal").classList.add("hide");r(false)}})}
+
+$("f").addEventListener("submit",async ev=>{
+ev.preventDefault();$("fm").innerHTML="";
+const ids=["name","gender","age","dob","email","mobile","district","address","college","roll","dept","section","degree","role","company"],v={};
+ids.forEach(i=>v[i]=$(i).value);
+const file=$("photo").files[0],e=validate(v,file);
+ids.concat("photo").forEach(k=>setErr(k,e[k]));
+if(Object.keys(e).length){$("fm").innerHTML='<div class="msg no">Please fix the highlighted fields.</div>';return}
+if(!await ask("Submit your registration? Please confirm the details are correct."))return;
+$("sub").disabled=true;$("sub").textContent="Submitting…";
+setTimeout(()=>{
+const d=store.get(),known=COL.some(c=>c[0].toLowerCase()===v.college.trim().toLowerCase());
+d.push({id:"S"+String(d.length+1).padStart(4,"0"),registered_at:new Date().toISOString().slice(0,16).replace("T"," "),name:v.name.trim(),gender:v.gender,age:v.age,dob:v.dob,email:v.email.trim().toLowerCase(),mobile:v.mobile,district:v.district,address:v.address.trim(),college:v.college.trim()+(known?"":" (requested – unverified)"),roll:v.roll.trim(),dept:v.dept.trim(),section:v.section.trim().toUpperCase(),degree:v.degree,role:v.role,company:v.company,status:"Applied",photo_file:file?file.name:""});
+store.set(d);const rec=d[d.length-1];sendSheet(rec);$("f").reset();$("sub").disabled=false;$("sub").textContent="Submit registration";
+$("fm").innerHTML='<div class="msg ok">Registration submitted successfully. Your details are shown below – preview and download them as CSV.</div>';showRcpt(rec)},400)});
+
+// Admin
+$("lb").onclick=()=>{if($("au").value.trim()==="admin"&&$("ap").value==="123"){admin=true;$("le").textContent="";$("ap").value="";render()}else $("le").textContent="Invalid username or password."};
+$("ap").onkeydown=e=>{if(e.key==="Enter")$("lb").click()};
+$("lo").onclick=()=>{admin=false;render()};
+["q","fd","fdi","fc"].forEach(i=>$(i).addEventListener("input",render));
+$("fd").innerHTML=opt(["MCA","MSc","BCA","BSc","B.E.","EEE","Civil Engineering"],"All degrees");
+$("fdi").innerHTML=opt(DIST,"All districts");$("fc").innerHTML=opt(COMP,"All companies");
+const STAT=["Applied","Under Review","Shortlisted","Interview Scheduled","Selected","Rejected"];
+function rows(){const q=$("q").value.toLowerCase(),a=$("fd").value,b=$("fdi").value,c=$("fc").value;
+return store.get().filter(s=>(!a||s.degree===a)&&(!b||s.district===b)&&(!c||s.company===c)&&(!q||COLS.some(k=>String(s[k]).toLowerCase().includes(q))))}
+function csv(r){const q=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return [COLS.join(",")].concat(r.map(s=>COLS.map(k=>q(s[k])).join(","))).join("\r\n")}
+function render(){
+$("login").classList.toggle("hide",admin);$("dash").classList.toggle("hide",!admin);if(!admin)return;
+const all=store.get(),r=rows();
+$("ds").innerHTML=[["Total registrations",all.length],["Colleges",new Set(all.map(x=>x.college)).size],["Districts",new Set(all.map(x=>x.district)).size],["Showing",r.length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+$("cnt").textContent=r.length;renderMsgs();
+$("th").innerHTML="<tr><th>#</th>"+["Name","Email","Mobile","District","College","Roll","Dept","Sec","Degree","Role","Company","Status",""].map(h=>`<th>${h}</th>`).join("")+"</tr>";
+$("tb").innerHTML=r.length?r.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.mobile)}</td><td>${esc(s.district)}</td><td>${esc(s.college)}</td><td>${esc(s.roll)}</td><td>${esc(s.dept)}</td><td>${esc(s.section)}</td><td>${esc(s.degree)}</td><td>${esc(s.role)}</td><td>${esc(s.company)}</td><td><select data-id="${esc(s.id)}" class="st">${STAT.map(x=>`<option${x===s.status?" selected":""}>${x}</option>`).join("")}</select></td><td><button class="btn dan" data-del="${esc(s.id)}" style="padding:4px 10px">Delete</button></td></tr>`).join(""):'<tr><td colspan="14" class="note">No submissions yet. Students can register on the Registration page.</td></tr>';
+if(!$("pvw").classList.contains("hide"))$("pre").textContent=csv(r)}
+$("tb").addEventListener("change",e=>{if(e.target.classList.contains("st")){const d=store.get();const s=d.find(x=>x.id===e.target.dataset.id);if(s){s.status=e.target.value;store.set(d)}}});
+$("tb").addEventListener("click",async e=>{const id=e.target.dataset.del;if(id&&await ask("Delete this registration permanently?")){store.set(store.get().filter(x=>x.id!==id));render()}});
+$("pv").onclick=()=>{const h=$("pvw").classList.toggle("hide");if(!h)$("pre").textContent=csv(rows());$("pv").textContent=h?"Preview CSV":"Hide preview"};
+$("dl").onclick=async()=>{
+const r=rows(),dm=$("dm");
+if(!r.length){dm.innerHTML='<div class="msg no">Nothing to download yet.</div>';return}
+try{const d=await claude.use("downloads");
+if(!d){dm.innerHTML='<div class="msg no">Downloads are unavailable here. Use “Preview CSV” and copy the text.</div>';return}
+await d.save({filename:"tn-students-"+new Date().toISOString().slice(0,10)+".csv",data:"\ufeff"+csv(r)});
+dm.innerHTML='<div class="msg ok">CSV saved ('+r.length+' rows).</div>'}
+catch(e){dm.innerHTML='<div class="msg no">Download was cancelled or failed. Try again.</div>'}};
+$("sd").onclick=()=>{const d=store.get(),n=["Arun Kumar","Divya Lakshmi","Karthik Raja","Meena S","Vignesh P"];
+n.forEach((nm,i)=>{const k=d.length+1;d.push({id:"S"+String(k).padStart(4,"0"),registered_at:"SAMPLE",name:nm+" (sample)",gender:i%2?"Female":"Male",age:String(20+i),dob:"",email:"sample"+k+"@example.com",mobile:"90000000"+String(10+k).slice(-2),district:DIST[(i*7)%38],address:"Sample address",college:COL[i][0],roll:"SMP"+k,dept:"CSE",section:"A",degree:["BCA","MCA","B.E.","BSc","MSc"][i],role:ROLES[i],company:COMP[i],status:"Applied",photo_file:""})});
+store.set(d);render()};
+$("clr").onclick=async()=>{if(await ask("Delete ALL registrations?")){store.set([]);render()}};
+function showRcpt(r){
+$("rcpt").classList.remove("hide");$("rpre").classList.add("hide");$("rp").textContent="Preview CSV";$("rm").innerHTML="";
+$("rt").innerHTML=COLS.filter(k=>k!=="photo_file").map(k=>`<tr><th>${k.replace("_"," ")}</th><td>${esc(r[k])}</td></tr>`).join("");
+$("rp").onclick=()=>{const h=$("rpre").classList.toggle("hide");if(!h)$("rpre").textContent=csv([r]);$("rp").textContent=h?"Preview CSV":"Hide preview"};
+$("rd").onclick=async()=>{try{const d=await claude.use("downloads");if(!d){$("rm").innerHTML='<div class="msg no">Downloads are unavailable here. Use Preview CSV and copy the text.</div>';return}
+await d.save({filename:"registration-"+r.id+".csv",data:"\ufeff"+csv([r])});$("rm").innerHTML='<div class="msg ok">CSV saved.</div>'}catch(e){$("rm").innerHTML='<div class="msg no">Download was cancelled or failed. Try again.</div>'}};
+$("rcpt").scrollIntoView({behavior:"smooth"})}
+
+// Paste your Google Apps Script web app URL here (see setup steps). Empty = disabled.
+// Note: the claude.ai preview blocks requests to Google, so this only works when this file is hosted on your own site.
+const SHEET_URL="https://script.google.com/macros/s/AKfycby7OGLqP-n6HE7PKtFJDoCaekGZwzd5h_mPS6mKcA7SvtaGnrbiwsRwdWQQV8sZmQxA/exec";
+function sendSheet(r){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(r)}).catch(()=>{})}catch(e){}}
+// Contact messages (stored in this browser; columns match a Google Sheet header row)
+const MC=["date","name","email","mobile","subject","message"],mem2={d:[]};
+const mget=()=>{try{const v=localStorage.getItem("tn_msgs");return v?JSON.parse(v):mem2.d}catch(e){return mem2.d}};
+const mset=v=>{mem2.d=v;try{localStorage.setItem("tn_msgs",JSON.stringify(v))}catch(e){}};
+function mcsv(){const q=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return [MC.join(",")].concat(mget().map(m=>MC.map(k=>q(m[k])).join(","))).join("\r\n")}
+function renderMsgs(){const m=mget();$("mcnt").textContent=m.length;$("mtb").innerHTML=m.length?m.map(x=>"<tr>"+MC.map(k=>`<td>${esc(x[k])}</td>`).join("")+"</tr>").join(""):'<tr><td colspan="6" class="note">No messages yet.</td></tr>';if(!$("mpre").classList.contains("hide"))$("mpre").textContent=mcsv()}
+$("mpv").onclick=()=>{const h=$("mpre").classList.toggle("hide");if(!h)$("mpre").textContent=mcsv();$("mpv").textContent=h?"Preview CSV":"Hide preview"};
+$("mdl").onclick=async()=>{const dm=$("mdm");if(!mget().length){dm.innerHTML='<div class="msg no">No messages to download yet.</div>';return}
+try{const d=await claude.use("downloads");if(!d){dm.innerHTML='<div class="msg no">Downloads are unavailable here. Use Preview CSV and copy the text.</div>';return}
+await d.save({filename:"contact-messages-"+new Date().toISOString().slice(0,10)+".csv",data:"\ufeff"+mcsv()});dm.innerHTML='<div class="msg ok">CSV saved.</div>'}catch(e){dm.innerHTML='<div class="msg no">Download was cancelled or failed.</div>'}};
+$("cf").addEventListener("submit",ev=>{ev.preventDefault();$("cmsg").innerHTML="";
+const v={cn:$("cn").value.trim(),ce:$("ce").value.trim(),cm:$("cm").value,cs:$("cs").value,cg:$("cg").value.trim()},e={};
+if(!/^[A-Za-z][A-Za-z .'-]{1,59}$/.test(v.cn))e.cn="Enter a valid name.";
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.ce))e.ce="Enter a valid email address.";
+if(!/^[6-9]\d{9}$/.test(v.cm))e.cm="Enter a 10-digit Indian mobile number.";
+if(!v.cs)e.cs="Select a subject.";
+if(v.cg.length<10)e.cg="Message must be at least 10 characters.";
+["cn","ce","cm","cs","cg"].forEach(k=>setErr(k,e[k]));
+if(Object.keys(e).length){$("cmsg").innerHTML='<div class="msg no">Please fix the highlighted fields.</div>';return}
+$("cb").disabled=true;
+setTimeout(()=>{const m=mget();m.push({date:new Date().toISOString().slice(0,16).replace("T"," "),name:v.cn,email:v.ce,mobile:v.cm,subject:v.cs,message:v.cg});mset(m);$("cf").reset();$("cb").disabled=false;$("cmsg").innerHTML='<div class="msg ok">Thank you! Your message has been sent. We will get back to you soon.</div>'},300)});
+stats();
+</script>
+</body>
+</html>
